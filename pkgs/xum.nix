@@ -2,12 +2,12 @@
 
 let
   pname = "xum";
-  version = "0.32.1";
+  version = "0.32.5";
   name = "${pname}-${version}";
 
   src = fetchurl {
     url = "https://github.com/coder/xum/releases/download/v${version}/xum-${version}-x86_64-linux.AppImage";
-    hash = "sha256-LFB9kNXx9K+g4NzWC1Y6nzh+jkM4Yql7qUeZdONRVQA=";
+    hash = "sha256-my06niUiCUf90pSwutUykPokrBriEpQfE+4ICW8xeVM=";
   };
 
   appimageContents = appimageTools.extractType2 { inherit name src; };
