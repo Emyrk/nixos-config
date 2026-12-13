@@ -6,7 +6,7 @@ let
   coder = pkgs.callPackage ../pkgs/coder.nix { };
   supabase = pkgs.callPackage ../pkgs/supabase.nix { };
   dev-coder = pkgs.callPackage ../pkgs/dev-coder.nix { };
-  xum = pkgs.callPackage ../pkgs/xum.nix { };
+  xum = pkgs.xum;
   jetbrains-toolbox = pkgs.callPackage ../pkgs/jetbrains-toolbox.nix { };
   pencil = pkgs.callPackage ../pkgs/pencil.nix { };
   zoom-x11 = pkgs.symlinkJoin {
