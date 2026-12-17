@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec xum server --host 127.0.0.1 --port 6500 --print-auth-token "$@"
