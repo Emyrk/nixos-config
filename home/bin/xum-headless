@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 # Skip Electron GUI initialization in SSH sessions.
 export ELECTRON_RUN_AS_NODE=1
-exec xum server --host 127.0.0.1 --port 6500 --print-auth-token "$@"
+exec xum server --host 0.0.0.0 --port 6500 --print-auth-token "$@"
