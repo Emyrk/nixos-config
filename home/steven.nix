@@ -156,6 +156,7 @@ in
 
     # Productivity
     xum
+    xum-headless
     pencil
     nixpkgs-fmt
     unstable.code-cursor

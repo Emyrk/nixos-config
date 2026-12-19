@@ -24,8 +24,27 @@
         inherit system;
       };
       lib = nixpkgs.lib;
+
+      xumPackage = xum.packages.${system}.default;
+      xumPkgs = xum.inputs.nixpkgs.legacyPackages.${system};
+      # The desktop wrapper still loads Electron in Node mode. Run the server
+      # CLI with standalone Node from Xum's pin instead of the older system Node.
+      xumHeadless = pkgs.writeShellApplication {
+        name = "xum-headless";
+        runtimeInputs = [ xumPkgs.git xumPkgs.bash ];
+        text = ''
+          exec ${xumPkgs.nodejs_24}/bin/node ${xumPackage}/lib/xum/dist/cli/index.js \
+            server --host 0.0.0.0 --port 6500 --print-auth-token "$@"
+        '';
+      };
+      xumOverlay = _final: _prev: {
+        xum = xumPackage;
+        xum-headless = xumHeadless;
+      };
     in
     {
+      packages.${system}.xum-headless = xumHeadless;
+
       nixosConfigurations = {
         # System76 laptop
         system76 = lib.nixosSystem {
@@ -37,7 +56,7 @@
             home-manager.nixosModules.home-manager
             {
               system.autoUpgrade.flake = "path:/home/steven/nixos-config#system76";
-              nixpkgs.overlays = [ (_final: _prev: { xum = xum.packages.${system}.default; }) ];
+              nixpkgs.overlays = [ xumOverlay ];
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.steven = import ./home/steven.nix;
@@ -56,7 +75,7 @@
               home-manager.nixosModules.home-manager
               {
                 system.autoUpgrade.flake = "path:/home/steven/nixos-config#desktop-amd64";
-                nixpkgs.overlays = [ (_final: _prev: { xum = xum.packages.${system}.default; }) ];
+                nixpkgs.overlays = [ xumOverlay ];
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
                 home-manager.users.steven = import ./home/steven.nix;
