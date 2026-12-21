@@ -5,6 +5,7 @@ let
   # curseforge = pkgs.callPackage ../pkgs/curseforge.nix { };
   coder = pkgs.callPackage ../pkgs/coder.nix { };
   supabase = pkgs.callPackage ../pkgs/supabase.nix { };
+  antigravity-cli = pkgs.callPackage ../pkgs/antigravity-cli.nix { };
   dev-coder = pkgs.callPackage ../pkgs/dev-coder.nix { };
   xum = pkgs.xum;
   jetbrains-toolbox = pkgs.callPackage ../pkgs/jetbrains-toolbox.nix { };
@@ -162,6 +163,7 @@ in
     unstable.code-cursor
     obsidian
     gimp # image editor
+    antigravity-cli # Subscription-backed image generation; see docs/gemini-images.md
     ncdu # disk util
     google-chrome
     slack
