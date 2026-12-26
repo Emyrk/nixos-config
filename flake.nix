@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Update T3 independently with nix flake update t3code-nixpkgs.
+    t3code-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Use upstream's package set for its required Electron version.
     xum.url = "github:coder/xum/main";
@@ -17,7 +19,7 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-index-database, xum }:
+  outputs = { self, nixpkgs, home-manager, nix-index-database, xum, t3code-nixpkgs }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -37,7 +39,8 @@
             server --host 0.0.0.0 --port 6500 --print-auth-token "$@"
         '';
       };
-      xumOverlay = _final: _prev: {
+      appsOverlay = _final: _prev: {
+        t3code = t3code-nixpkgs.legacyPackages.${system}.t3code;
         xum = xumPackage;
         xum-headless = xumHeadless;
       };
@@ -56,7 +59,7 @@
             home-manager.nixosModules.home-manager
             {
               system.autoUpgrade.flake = "path:/home/steven/nixos-config#system76";
-              nixpkgs.overlays = [ xumOverlay ];
+              nixpkgs.overlays = [ appsOverlay ];
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.steven = import ./home/steven.nix;
@@ -72,11 +75,12 @@
               ./nixos/configuration.nix
               ./nixos/amd.pkgs.nix
               ./nixos/xum-headless.nix
+              ./nixos/t3code-headless.nix
               nix-index-database.nixosModules.nix-index
               home-manager.nixosModules.home-manager
               {
                 system.autoUpgrade.flake = "path:/home/steven/nixos-config#desktop-amd64";
-                nixpkgs.overlays = [ xumOverlay ];
+                nixpkgs.overlays = [ appsOverlay ];
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
                 home-manager.users.steven = import ./home/steven.nix;
