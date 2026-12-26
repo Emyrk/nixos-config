@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, osConfig, pkgs, lib, ... }:
 
 let
   protoc-gen-go-drpc = pkgs.callPackage ../pkgs/protoc-gen-go-drpc.nix { };
@@ -45,8 +45,8 @@ in
   # Prevent Xum from selecting providers that are not explicitly allowed.
   home.sessionVariables.MUX_POLICY_FILE = "/home/steven/.mux/policy.json";
 
-  # Keep Spotify's large Chromium and media cache on the data drive.
-  home.file.".cache/spotify" = {
+  # Leave Spotify's local cache alone on hosts without a data drive.
+  home.file.".cache/spotify" = lib.mkIf (osConfig.fileSystems ? "/data") {
     source = config.lib.file.mkOutOfStoreSymlink "/data/cache/spotify";
     force = true;
   };

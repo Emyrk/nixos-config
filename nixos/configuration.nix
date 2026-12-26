@@ -6,6 +6,7 @@
 
 let
   user = "steven";
+  hasDataDrive = config.fileSystems ? "/data";
 in
 {
   # Bootloader.
@@ -17,7 +18,7 @@ in
 
   # Keep Go build artifacts off the system drive. PAM applies this to CLI and
   # desktop applications, including GoLand, on the next login.
-  environment.sessionVariables.GOCACHE = "/data/cache/go-build";
+  environment.sessionVariables.GOCACHE = lib.mkIf hasDataDrive "/data/cache/go-build";
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -365,7 +366,7 @@ in
   system.stateVersion = "23.11"; # Did you read the comment?
 
   # Create high-growth cache directories only after the data drive is mounted.
-  systemd.services.data-cache-directories = {
+  systemd.services.data-cache-directories = lib.mkIf hasDataDrive {
     description = "Create cache directories on the data drive";
     wantedBy = [ "multi-user.target" ];
     requires = [ "data.mount" ];
