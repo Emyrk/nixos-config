@@ -1,0 +1,21 @@
+
+xum server vd9639b254458417f719be2eaf3d65ea27be4c67d
+  URL:  http://127.0.0.1:6500
+  LAN:  http://100.117.125.81:6500
+  LAN:  http://172.17.0.1:6500
+  LAN:  http://172.18.0.1:6500
+  LAN:  http://192.168.1.214:6500
+  Docs: http://127.0.0.1:6500/api/docs
+
+  Auth: enabled (token source: generated)
+
+  # Connect from another machine:
+  export XUM_SERVER_URL=http://100.117.125.81:6500
+  export XUM_SERVER_AUTH_TOKEN='765712db39591325689494ec61cd533fba0f6c60a94d8b7b7b621bc519b2d698'
+
+  # Open in browser:
+  http://100.117.125.81:6500/?token=765712db39591325689494ec61cd533fba0f6c60a94d8b7b7b621bc519b2d698
+
+  Token stored in: /home/steven/.xum/server.lock
+
+[memory] rss=620MB heapUsed=200MB heapTotal=303MB external=6MB arrayBuffers=2MB uptime=2s heapAfterMajorGc=none minHeapAfterMajorGc=none

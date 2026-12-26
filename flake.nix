@@ -80,6 +80,18 @@
               home-manager.nixosModules.home-manager
               {
                 system.autoUpgrade.flake = "path:/home/steven/nixos-config#desktop-amd64";
+                # Preserve Xum's absolute workspace paths on Terra. Skip until migrated.
+                systemd.mounts = [ {
+                  what = "/data/xum";
+                  where = "/home/steven/.xum";
+                  type = "none";
+                  options = "bind";
+                  requires = [ "data.mount" ];
+                  after = [ "data.mount" ];
+                  before = [ "local-fs.target" ];
+                  wantedBy = [ "local-fs.target" ];
+                  unitConfig.ConditionPathExists = "/data/xum/config.json";
+                } ];
                 nixpkgs.overlays = [ appsOverlay ];
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
